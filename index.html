@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2569 · Logic Guide · Dice</title>
+<meta name="description" content="A roll of chance in the palm of your hand.">
+<style>:root{--bg:#0f172a;--a1:#f8fafc;--a2:#38bdf8;--ink:#f1f5f9;--paper:#1e293b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.fact{border-top:1px dashed color-mix(in srgb,var(--a1) 45%,transparent);padding:.6rem 0}.fact h3{margin:.2rem 0}
+.fav{background:transparent;color:var(--a1);font-size:1.1rem;padding:.1rem .4rem}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.board{display:inline-block;border:3px solid var(--a2);margin:.5rem 0}.brow{display:flex}.sq{width:2rem;height:2rem;display:grid;place-items:center;font-size:1.4rem}
+.brow:nth-child(odd) .sq:nth-child(even),.brow:nth-child(even) .sq:nth-child(odd){background:color-mix(in srgb,var(--a2) 45%,var(--paper))}
+.sudoku{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;max-width:24rem}.sudoku input{text-align:center;padding:.4rem 0;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,4rem);gap:.4rem}.tiles button{height:4rem;font-size:1.4rem;margin:0}
+.maze{width:min(100%,22rem);height:auto}.maze line{stroke:var(--a1);stroke-width:3;stroke-linecap:round}.maze circle{fill:var(--a2)}
+.illusion{width:min(100%,26rem);height:auto}.illusion line,.illusion path{stroke:var(--ink);stroke-width:4;fill:none}.illusion .guide{stroke:var(--a1);stroke-width:2;stroke-dasharray:5}
+.track{display:flex;flex-wrap:wrap;gap:2px}.track span{width:1.7rem;height:1.7rem;display:grid;place-items:center;background:var(--bg);border-radius:.3rem;font-size:.75rem}
+.track .star{color:var(--a1)}.dist{display:flex;gap:.6rem;align-items:center}.dist>span:first-child{width:1.5rem;text-align:right}
+table{border-collapse:collapse}td,th{padding:.3rem .6rem;border:1px solid var(--a2)}footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+@media(max-width:480px){.sq{width:1.6rem;height:1.6rem;font-size:1.1rem}.tiles{grid-template-columns:repeat(3,3.4rem)}}
+</style>
+</head>
+<body data-layout="steps">
+<header>
+<div class="icon" aria-hidden="true">⚄ 🌱</div>
+<p class="kicker">ARA 2569 · 25xx</p>
+<h1><span id="roleName"></span> · <span id="themeName"></span></h1>
+<p class="tag" id="tagline"></p>
+<p id="intro"></p><p id="frame"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="challengeTitle"><h2 id="challengeTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="dados"></div></section><section aria-labelledby="quizTitle"><h2 id="quizTitle"></h2><p id="score"></p><div id="quiz"></div></section><section aria-labelledby="factsTitle"><h2 id="factsTitle"></h2><input id="search" type="search"><div id="facts"></div></section><section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara2599"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara2569", "num": 2569, "ui": {"en": {"facts": "Field facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check", "correct": "Correct!", "wrong": "Not quite.", "favourite": "Favourite", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "challenge": "Interactive challenge", "language": "Language", "privacy": "Local-first: favourites, notes, score and language live only in this browser. No account, no tracking.", "hub": "Family hub", "new": "New round", "result": "Result", "reveal": "Reveal", "start": "Start", "reset": "Reset", "moves": "Moves", "streak": "Streak", "round": "Round", "you": "You", "opponent": "Opponent", "draw": "Draw", "win": "You win!", "lose": "You lose.", "tie": "Tie.", "noFacts": "No facts match your search.", "answer": "Your answer", "tryAgain": "Try again", "wellDone": "Well done!"}, "pt": {"facts": "Fatos de campo", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir", "correct": "Correto!", "wrong": "Não foi dessa vez.", "favourite": "Favorito", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "challenge": "Desafio interativo", "language": "Idioma", "privacy": "Local-first: favoritos, notas, pontos e idioma vivem só neste navegador. Sem conta, sem rastreamento.", "hub": "Hub da família", "new": "Nova rodada", "result": "Resultado", "reveal": "Revelar", "start": "Começar", "reset": "Reiniciar", "moves": "Jogadas", "streak": "Sequência", "round": "Rodada", "you": "Você", "opponent": "Oponente", "draw": "Empate", "win": "Você venceu!", "lose": "Você perdeu.", "tie": "Empate.", "noFacts": "Nenhum fato combina com a busca.", "answer": "Sua resposta", "tryAgain": "Tente de novo", "wellDone": "Muito bem!"}, "es": {"facts": "Datos de campo", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Comprobar", "correct": "¡Correcto!", "wrong": "No es esa.", "favourite": "Favorito", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "challenge": "Desafío interactivo", "language": "Idioma", "privacy": "Local-first: favoritos, notas, puntos e idioma viven solo en este navegador. Sin cuenta, sin rastreo.", "hub": "Centro de la familia", "new": "Nueva ronda", "result": "Resultado", "reveal": "Revelar", "start": "Empezar", "reset": "Reiniciar", "moves": "Movimientos", "streak": "Racha", "round": "Ronda", "you": "Tú", "opponent": "Oponente", "draw": "Empate", "win": "¡Ganaste!", "lose": "Perdiste.", "tie": "Empate.", "noFacts": "Ningún dato coincide con la búsqueda.", "answer": "Tu respuesta", "tryAgain": "Inténtalo de nuevo", "wellDone": "¡Muy bien!"}}, "theme": {"name": {"en": "Dice", "pt": "Dados", "es": "Dados"}, "tagline": {"en": "A roll of chance in the palm of your hand.", "pt": "O acaso rolando na palma da sua mão.", "es": "El azar rodando en la palma de tu mano."}, "intro": {"en": "Dice are tiny machines for producing chance, used in games, gambling and decision-making for thousands of years. Behind every roll sits probability: some results are far more likely than others.", "pt": "Os dados são pequenas máquinas de produzir acaso, usadas em jogos, apostas e decisões há milhares de anos. Por trás de cada rolagem está a probabilidade: alguns resultados são muito mais prováveis que outros.", "es": "Los dados son pequeñas máquinas de producir azar, usadas en juegos, apuestas y decisiones desde hace miles de años. Detrás de cada tirada está la probabilidad: algunos resultados son mucho más probables que otros."}, "facts": [{"title": {"en": "Opposite sides add to seven", "pt": "Lados opostos somam sete", "es": "Las caras opuestas suman siete"}, "body": {"en": "On a standard six-sided die, opposite faces add up to seven: 1 opposite 6, 2 opposite 5 and 3 opposite 4. This arrangement is a long-standing convention for dice makers.", "pt": "Em um dado padrão de seis lados, as faces opostas somam sete: 1 oposto ao 6, 2 oposto ao 5 e 3 oposto ao 4. Esse arranjo é uma convenção antiga dos fabricantes de dados.", "es": "En un dado estándar de seis caras, las caras opuestas suman siete: 1 frente a 6, 2 frente a 5 y 3 frente a 4. Esta disposición es una convención antigua de los fabricantes de dados."}}, {"title": {"en": "From knucklebones to cubes", "pt": "Dos ossinhos aos cubos", "es": "De las tabas a los cubos"}, "body": {"en": "Before cube dice, people in the ancient world played and gambled with astragali — knucklebones from sheep or goats. These irregular bones could land in four main positions, each with its own value.", "pt": "Antes dos dados cúbicos, as pessoas no mundo antigo jogavam e apostavam com astrágalos — ossinhos de ovelhas ou cabras. Esses ossos irregulares podiam cair em quatro posições principais, cada uma com seu valor.", "es": "Antes de los dados cúbicos, la gente del mundo antiguo jugaba y apostaba con astrágalos: huesecillos de ovejas o cabras. Estos huesos irregulares podían caer en cuatro posiciones principales, cada una con su valor."}}, {"title": {"en": "The twenty-sided die", "pt": "O dado de vinte lados", "es": "El dado de veinte caras"}, "body": {"en": "The d20, a twenty-sided die shaped like an icosahedron, became famous through role-playing games such as Dungeons & Dragons. Each face has an equal chance, so any single number comes up one time in twenty.", "pt": "O d20, um dado de vinte lados em forma de icosaedro, ficou famoso pelos jogos de RPG como Dungeons & Dragons. Cada face tem a mesma chance, então qualquer número específico sai uma vez em vinte.", "es": "El d20, un dado de veinte caras con forma de icosaedro, se hizo famoso por los juegos de rol como Dungeons & Dragons. Cada cara tiene la misma probabilidad, así que cualquier número concreto sale una vez de cada veinte."}}, {"title": {"en": "Why seven is the favourite", "pt": "Por que o sete é o favorito", "es": "Por qué el siete es el favorito"}, "body": {"en": "When rolling two six-sided dice, seven is the most likely sum because six of the thirty-six possible combinations produce it. Sums of two and twelve are the rarest, with only one combination each.", "pt": "Ao rolar dois dados de seis lados, sete é a soma mais provável porque seis das trinta e seis combinações possíveis a produzem. As somas dois e doze são as mais raras, com apenas uma combinação cada.", "es": "Al tirar dos dados de seis caras, siete es la suma más probable porque seis de las treinta y seis combinaciones posibles la producen. Las sumas dos y doce son las más raras, con una sola combinación cada una."}}, {"title": {"en": "Loaded dice", "pt": "Dados viciados", "es": "Dados cargados"}, "body": {"en": "A loaded die is secretly weighted or shaped so that certain faces land more often than chance would allow. Casinos use precision dice with sharp edges and flush markings to keep rolls as fair as possible.", "pt": "Um dado viciado é secretamente pesado ou moldado para que certas faces caiam com mais frequência do que o acaso permitiria. Os cassinos usam dados de precisão, com arestas vivas e marcações niveladas, para manter as rolagens o mais justas possível.", "es": "Un dado cargado está secretamente lastrado o moldeado para que ciertas caras salgan más a menudo de lo que permitiría el azar. Los casinos usan dados de precisión, con aristas vivas y marcas niveladas, para que las tiradas sean lo más justas posible."}}, {"title": {"en": "The doubling cube", "pt": "O dado de dobra", "es": "El cubo de doblar"}, "body": {"en": "Backgammon uses a special doubling cube marked 2, 4, 8, 16, 32 and 64, which players offer to raise the stakes of the game. It is not rolled; it simply records the current value of the game.", "pt": "O gamão usa um dado de dobra especial marcado 2, 4, 8, 16, 32 e 64, que os jogadores oferecem para aumentar o valor da partida. Ele não é rolado; apenas registra o valor atual do jogo.", "es": "El backgammon usa un cubo de doblar especial marcado 2, 4, 8, 16, 32 y 64, que los jugadores ofrecen para subir la apuesta de la partida. No se tira; simplemente registra el valor actual del juego."}}], "quiz": [{"q": {"en": "On a standard die, which number is opposite the 2?", "pt": "Em um dado padrão, qual número fica oposto ao 2?", "es": "En un dado estándar, ¿qué número está frente al 2?"}, "options": {"en": ["4", "5", "6"], "pt": ["4", "5", "6"], "es": ["4", "5", "6"]}, "answer": 1, "why": {"en": "Opposite faces of a standard die add to seven, and 2 + 5 = 7.", "pt": "As faces opostas de um dado padrão somam sete, e 2 + 5 = 7.", "es": "Las caras opuestas de un dado estándar suman siete, y 2 + 5 = 7."}}, {"q": {"en": "Rolling two six-sided dice, which sum is most likely?", "pt": "Rolando dois dados de seis lados, qual soma é a mais provável?", "es": "Al tirar dos dados de seis caras, ¿qué suma es la más probable?"}, "options": {"en": ["6", "8", "7"], "pt": ["6", "8", "7"], "es": ["6", "8", "7"]}, "answer": 2, "why": {"en": "Seven can be made in six different ways, more than any other sum of two dice.", "pt": "O sete pode ser formado de seis maneiras diferentes, mais do que qualquer outra soma de dois dados.", "es": "El siete puede formarse de seis maneras diferentes, más que cualquier otra suma de dos dados."}}, {"q": {"en": "What is the probability of rolling one specific number on a fair d20?", "pt": "Qual é a probabilidade de rolar um número específico em um d20 justo?", "es": "¿Cuál es la probabilidad de sacar un número concreto en un d20 justo?"}, "options": {"en": ["1 in 20", "1 in 10", "1 in 6"], "pt": ["1 em 20", "1 em 10", "1 em 6"], "es": ["1 de cada 20", "1 de cada 10", "1 de cada 6"]}, "answer": 0, "why": {"en": "A d20 has twenty equally likely faces, so each number has a probability of 1/20.", "pt": "Um d20 tem vinte faces igualmente prováveis, então cada número tem probabilidade de 1/20.", "es": "Un d20 tiene veinte caras igualmente probables, así que cada número tiene una probabilidad de 1/20."}}]}, "role": {"en": "Logic Guide", "pt": "Guia de Lógica", "es": "Guía de Lógica"}, "frame": {"en": "Start simple and playful: small steps, clear examples and confidence to keep going.", "pt": "Comece simples e brincando: passos pequenos, exemplos claros e confiança para continuar.", "es": "Empieza simple y jugando: pasos pequeños, ejemplos claros y confianza para seguir."}, "toolTitle": {"en": "Two-dice distribution", "pt": "Distribuição de dois dados", "es": "Distribución de dos dados"}, "toolDesc": {"en": "Roll two dice many times and build the sum distribution.", "pt": "Role dois dados muitas vezes e monte a distribuição das somas.", "es": "Tira dos dados muchas veces y forma la distribución de sumas."}, "toolJs": "\nlet counts=Array(13).fill(0),total=0;\nfunction draw(){const max=Math.max(1,...counts);\nel.innerHTML=`<button id=\"t1\">🎲×1<\/button> <button id=\"t2\">🎲×100<\/button> <button id=\"tn\">${t.reset}<\/button>\n<div aria-live=\"polite\">${counts.slice(2).map((c,i)=>`<div class=\"dist\"><span>${i+2}<\/span><span class=\"bar\"><span style=\"width:${c/max*100}%\"><\/span><\/span><span>${c}<\/span><\/div>`).join(\"\")}<\/div><p>n=${total}<\/p>`;\nconst roll=n=>{for(let i=0;i<n;i++){counts[2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6)]++;total++;}draw();};\nel.querySelector(\"#t1\").onclick=()=>roll(1);el.querySelector(\"#t2\").onclick=()=>roll(100);\nel.querySelector(\"#tn\").onclick=()=>{counts=Array(13).fill(0);total=0;draw();};}\ndraw();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+let favs=new Set(JSON.parse(localStorage.getItem(NS+"favs")||"[]"));
+let score=+(localStorage.getItem(NS+"score")||0);
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.role[lang]} · ${DATA.theme.name[lang]}`;
+ $("#roleName").textContent=DATA.role[lang];$("#themeName").textContent=DATA.theme.name[lang];
+ $("#tagline").textContent=DATA.theme.tagline[lang];$("#intro").textContent=DATA.theme.intro[lang];
+ $("#frame").textContent=DATA.frame[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#factsTitle").textContent=t.facts;$("#search").placeholder=t.search;$("#search").setAttribute("aria-label",t.search);
+ $("#quizTitle").textContent=t.quiz;$("#score").textContent=t.score+": "+score;
+ $("#challengeTitle").textContent=t.challenge+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 2599";
+ renderFacts("");renderQuiz();
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+function renderFacts(q){
+ const t=DATA.ui[lang];const list=DATA.theme.facts.map((f,i)=>({f,i}))
+  .filter(({f})=>!q||(f.title[lang]+" "+f.body[lang]).toLowerCase().includes(q.toLowerCase()));
+ $("#facts").innerHTML=list.length?list.map(({f,i})=>`<article class="fact"><h3>${f.title[lang]}
+  <button class="fav" data-fav="${i}" aria-label="${t.favourite}" aria-pressed="${favs.has(i)}">${favs.has(i)?"★":"☆"}</button></h3><p>${f.body[lang]}</p></article>`).join("")
+  :`<p>${t.noFacts}</p>`;
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;
+  favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem(NS+"favs",JSON.stringify([...favs]));renderFacts($("#search").value);});
+}
+function renderQuiz(){
+ const t=DATA.ui[lang];
+ $("#quiz").innerHTML=DATA.theme.quiz.map((q,qi)=>`<fieldset><legend>${q.q[lang]}</legend>
+  ${q.options[lang].map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}" style="width:auto"> ${o}</label>`).join("")}
+  <button data-quiz="${qi}">${t.check}</button><p id="qo${qi}" aria-live="polite"></p></fieldset>`).join("");
+ document.querySelectorAll("[data-quiz]").forEach(b=>b.onclick=()=>{const qi=+b.dataset.quiz;
+  const sel=document.querySelector(`input[name=q${qi}]:checked`);const out=$("#qo"+qi);
+  if(!sel){out.textContent=t.tryAgain;return;}
+  if(+sel.value===DATA.theme.quiz[qi].answer){score+=10;localStorage.setItem(NS+"score",score);
+   $("#score").textContent=t.score+": "+score;out.textContent="✅ "+t.correct+" "+DATA.theme.quiz[qi].why[lang];}
+  else out.textContent="❌ "+t.wrong+" "+DATA.theme.quiz[qi].why[lang];});
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+$("#search").addEventListener("input",e=>renderFacts(e.target.value));
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
